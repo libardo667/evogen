@@ -1282,7 +1282,7 @@
   "snapshot_label": "G15 closed · G16 replay queued",
   "source_authority": {
     "branch": "main",
-    "input_digest": "3f1197618e8be9acbb1f5fd9baf9571099409bf77172666ffdfaec317ca7274d",
+    "input_digest": "739a2922c915d42ba07c9ff68a68cc87155b37d9f06d9dbaa5ee57c9feeb901c",
     "inputs": [
       {
         "path": "docs/SEQUENCED_SUBAGENT_EXECUTION_PLAN.md",
@@ -1290,7 +1290,7 @@
       },
       {
         "path": "docs/INTEGRATION_CHECKPOINT.md",
-        "sha256": "80660a6b2b8016259cab313608dfe3c495767ae353961128ae8f9a8677e62862"
+        "sha256": "637618b03e193acc96757838aba23183decc4c7ab450753feba6bd0a8b4fcdb8"
       },
       {
         "path": "docs/cockpit/content.json",
@@ -1316,7 +1316,7 @@
     "plan_revision_commit": "ee89104fde397ab9de6f5b7dcfee09f372879827",
     "repository": "evogen"
   },
-  "state_id": "sha256:42df298ff49ee24c946c0a1b7425a465d372e3732025390f5e9f130de3e4763f",
+  "state_id": "sha256:83bdd200f32cd8d63a5aa888ed3d67669db8cf78de77113cc45e5c2ef09a62e0",
   "trajectory_export_proof": {
     "boundary": "Receipt and later outcome remain separate. The historical soak proves exporter compatibility with an explicitly supplied manifest, not its original generation identity or a live world effect. G15 registration is complete; G16 replay and G17 metric equivalence remain unstarted.",
     "bundle_id": "b653c034424ed7e917dc25c411876a1d621cdac756d8054d8ffd0fdb39b4d946",
