@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 import shutil
 import subprocess
@@ -80,7 +81,22 @@ def main() -> None:
             str(workspace),
             "--clean",
         )
+        audited = subprocess.run(
+            [sys.executable, "-m", "evogen.demo.microworld.audit", "-w", str(workspace)],
+            cwd=ROOT, check=True, stdout=subprocess.PIPE, text=True,
+        )
+        print(audited.stdout, end="")
+        rows = json.loads(audited.stdout)
     run("git", "diff", "--check")
+    if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
+        with Path(summary).open("a", encoding="utf-8") as out:
+            print("### Deterministic microworld evidence", file=out)
+            print("|Arm|Successes / trials|Blocked|Total steps|", file=out)
+            print("|---|---:|---:|---:|", file=out)
+            for name in ("baseline", "candidate"):
+                row = rows[name]
+                print(f"|{name}|{row['successes']} / {row['trials']}|"
+                      f"{row['blocked']}|{row['steps']}|", file=out)
 
 
 if __name__ == "__main__":

@@ -1,17 +1,29 @@
 # EvoGen
 
-Agents usually learn within a fixed body. EvoGen changes the body.
+When an agent fails repeatedly, would a new tool help? EvoGen traces the
+failure, proposes a capability and tests an isolated implementation against
+the original agent. A candidate has to work beyond the example that inspired
+it. The evaluation includes variants, regressions and longer tasks.
 
-EvoGen is an outer-loop capability engineering harness for autonomous agents.
-It observes an agent operating in a partially understood environment, converts
-repeated failures into evidence-backed capability issues, coordinates isolated
-implementation work, and retains only changes that generalize under revealing,
-variant, regression, and long-horizon evaluation.
+## What changed when the agent gained a tool?
 
-A **generation** is a reproducible version of the complete agent system: source,
-models, prompts, tools, memory, policies, capability manifests, configuration,
-and build artifacts. EvoGen does not require model-weight training or a genetic
-algorithm.
+In the bundled microworld the baseline succeeds on two of seven trials. The
+candidate succeeds on all seven, including the two regression cases. Total
+steps rise from 8 to 23 because blocked runs previously stopped early.
+These are deterministic examples, not estimates of general model quality.
+
+```bash
+uv run --frozen evogen demo --workspace .evogen-demo
+uv run --frozen python -m evogen.demo.microworld.audit --workspace .evogen-demo
+```
+
+The second command reads a finished, idle workspace. It checks both arms
+against the declared suite, hashes each trace, compares terminal events to
+the ledger and result, recomputes aggregate metrics and checks retained
+lineage against the recorded selection. Missing trials, truncated traces,
+stale summaries and pending SQLite writes make the check exit nonzero.
+It never grants retention. A consistently fabricated workspace could still
+pass. The [project cockpit](docs/cockpit/index.html) explains the wider design.
 
 ## What exists in this repository
 

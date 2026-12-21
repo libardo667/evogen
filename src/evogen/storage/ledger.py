@@ -68,8 +68,15 @@ class Ledger:
 
     def connect(self) -> sqlite3.Connection:
         if self.read_only:
+            # immutable=1 ignores uncheckpointed WAL frames. Never certify a
+            # stale snapshot, and never let a reader create sidecar files.
+            resolved = self.path.resolve()
+            for suffix in ("-wal", "-journal"):
+                sidecar = resolved.with_name(resolved.name + suffix)
+                if sidecar.exists() and sidecar.stat().st_size:
+                    raise RuntimeError("Ledger has pending journal data. Close writers first.")
             connection = sqlite3.connect(
-                f"file:{self.path.resolve()}?mode=ro&immutable=1",
+                f"{resolved.as_uri()}?mode=ro&immutable=1",
                 uri=True,
                 factory=_ClosingConnection,
             )
