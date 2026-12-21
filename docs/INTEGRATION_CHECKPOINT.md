@@ -6,7 +6,7 @@ goal. Git history retains the completed prerequisite-contract checkpoint.
 ## Repository and planning authority
 
 ```text
-parent commit                    2588538f3c9b6044413f11132ef3a7bf758eefe2
+parent commit                    5cc29d3674b9f6863d684740164eb91b7e9b6232
 integration branch               main
 current goal                     Goal 15 - Register KAE as an EvoGen subject plugin
 next unstarted goal              Goal 16 - Build observer and replay runners first
