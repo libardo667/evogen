@@ -1,5 +1,9 @@
 # EvoGen
 
+EvoGen tests whether a proposed tool helps an agent across several tasks.<br>
+For engineers deciding which capabilities to keep after an agent fails.<br>
+With [uv](https://docs.astral.sh/uv/), run `uv run --frozen evogen demo --workspace .evogen-demo`.
+
 When an agent fails repeatedly, would a new tool help? EvoGen traces the
 failure, proposes a capability and tests an isolated implementation against
 the original agent. A candidate has to work beyond the example that inspired
@@ -7,7 +11,9 @@ it. The evaluation includes variants, regressions and longer tasks.
 
 ## What changed when the agent gained a tool?
 
-In the bundled microworld the baseline succeeds on two of seven trials. The
+This scripted demonstration tests the selection process. A fixed reference
+implementation stands in for an LLM writing the tool. The baseline succeeds
+on two of seven trials. The
 candidate succeeds on all seven, including the two regression cases. Total
 steps rise from 8 to 23 because blocked runs previously stopped early.
 These are deterministic examples, not estimates of general model quality.
@@ -42,7 +48,7 @@ This is a runnable alpha, not only a scaffold. It includes:
   regression preservation, long-horizon success, and matched predictions;
 - JSON-over-stdio interfaces for substituting real coding-agent roles;
 - a Git worktree adapter for real subject repositories;
-- strict consumption of KAE-owned exported trajectory envelopes; and
+- strict consumption of trajectory envelopes exported by Kenshi Agent Environment (KAE); and
 - a complete deterministic microworld proof.
 
 ## Run the proof
@@ -67,7 +73,7 @@ The complete cycle then:
 3. diagnoses an absent `reveal_contents` effect rather than an execution error;
 4. inspects the actual environment operation surface;
 5. writes an evidence-backed `inspect_container` capability specification;
-6. generates real Python plugin code in an isolated candidate workspace;
+6. uses the [demo builder](src/evogen/demo/microworld/builder.py) to write the fixed Python plugin in an isolated workspace;
 7. compiles and reviews the candidate for revealing-case shortcuts;
 8. reruns baseline and candidate on one revealing case, three structural
    variants, two regressions, and one longer chain;
@@ -96,6 +102,17 @@ The workspace contains:
   cycle-result.json       complete typed result
   report.md               human-readable evidence report
 ```
+
+## How it was built
+
+I’m Levi Banks. I designed the split between the agent doing the work and
+the evaluator deciding whether a tool helped. I set the evidence standard.
+Coding agents wrote most of the implementation. I used Codex to check the
+demo’s reported scores against the traces and database. The
+[integration checkpoint](docs/INTEGRATION_CHECKPOINT.md) records independent
+agent reviews and the objections they raised. The [project rules](AGENTS.md)
+keep candidate authors out of the acceptance decision. Run
+`uv run --frozen --extra dev python scripts/verify.py` to repeat the checks.
 
 ## The two planes
 

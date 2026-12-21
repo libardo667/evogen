@@ -6,7 +6,7 @@ goal. Git history retains the completed prerequisite-contract checkpoint.
 ## Repository and planning authority
 
 ```text
-parent commit                    2588538f3c9b6044413f11132ef3a7bf758eefe2
+parent commit                    5cc29d3674b9f6863d684740164eb91b7e9b6232
 integration branch               main
 current goal                     Goal 15 - Register KAE as an EvoGen subject plugin
 next unstarted goal              Goal 16 - Build observer and replay runners first
@@ -27,7 +27,8 @@ execution plan                   docs/SEQUENCED_SUBAGENT_EXECUTION_PLAN.md
 Maintenance after G15 adds an offline acceptance check for the bundled
 microworld. The check compares both trial sets with traces, SQLite and
 selection evidence. It leaves the KAE integration frontier at G15 and
-does not start the observer or replay runner goal.
+does not start the observer or replay runner goal. The README now identifies
+the fixed builder and the review evidence. CI audits the locked dependencies.
 
 Goal 15 began from clean, synchronized KAE `main` at the completed G14 exporter
 commit. KAE then published the optional subject plugin at the exact completion
